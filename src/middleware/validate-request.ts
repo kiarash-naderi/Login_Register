@@ -1,7 +1,6 @@
-// file: src/middleware/validation.ts
 import { Request, Response, NextFunction } from "express";
-import { RegisterRequest, LoginRequest } from "../types/auth";
-import { isStrongPassword, isValidEmail, isValidUsername } from "../validator.ts/authValidator";
+import { RegisterRequest, LoginRequest } from "../modules/auth/auth.types";
+import { isStrongPassword, isValidEmail, isValidUsername } from "../modules/auth/auth.validator";
 
 
 /*inja vorodi haye karbaro baresi mikonim (req)
@@ -9,11 +8,10 @@ ye middelware faghde vordi kham user ro baresi mikone
 aslan ba data base kar nadare
 */
 
-
 export function validateRegister(req: Request<{}, {}, RegisterRequest>, res: Response, next: NextFunction) {
-  const { username, email, password, confirmPassword } = req.body;
+  const { username, email, password } = req.body;
 
-  if (!username || !email || !password || !confirmPassword) {
+  if (!username || !email || !password) {
     return res.status(400).json({ success: false, message: "All fields are required." });
   }
   if (!isValidUsername(username)) {
@@ -24,9 +22,6 @@ export function validateRegister(req: Request<{}, {}, RegisterRequest>, res: Res
   }
   if (!isStrongPassword(password)) {
     return res.status(400).json({ success: false, message: "Password must be at least 8 characters, include one uppercase letter and one special character." });
-  }
-  if (password !== confirmPassword) {
-    return res.status(400).json({ success: false, message: "Passwords do not match." });
   }
   next();
 }

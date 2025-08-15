@@ -1,3 +1,5 @@
+// fucntion haye etebar sangi email,username,password
+
 import validator from "validator";
 
 export function isValidUsername(username: string): boolean {
